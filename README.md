@@ -31,7 +31,7 @@ Las dependencias de instalan automáticamente con `npm install`
 ## Instalación y despliegue
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/TU_USUARIO/cdmhincca-rickmorty-app.git
+git clone https://github.com/cdmedinah-unincca/cdmhincca-rickmorty-app.git
 cd cdmhincca-rickmorty-app
 ```
 ### 2. instalar dependencias
@@ -100,3 +100,7 @@ cdmhincca-rickmorty-app/
 ## Capturas de pantalla
 ### Vista principal - Lista de personajes
 ![Lista de personajes](/docs/character-list.png)
+![Filtro por estado](/docs/character-by-status.png)
+![Filtro por nombre](/docs/character-by-name.png)
+### Vista de detalle - Información detallada de un personaje
+![Detalle personaje](/docs/character-detail.png)
