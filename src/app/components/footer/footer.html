@@ -1,0 +1,40 @@
+<footer class="app-footer">
+    <div class="container">
+
+        <div class="footer-content">
+
+            <!-- Columna 1: Información del estudiante -->
+            <div class="footer-section">
+                <h4 class="footer-title">Estudiante</h4>
+                <p class="footer-text">{{ studentName }}</p>
+                <p class="footer-text small">{{ studentCode }}</p>
+                <p class="footer-text small">{{ program }}</p>
+            </div>
+
+            <!-- Columna 2: Información del curso -->
+            <div class="footer-section">
+                <h4 class="footer-title">Curso</h4>
+                <p class="footer-text">{{ course }}</p>
+                <p class="footer-text small">{{ university }}</p>
+                <p class="footer-text small">{{ currentYear }}</p>
+            </div>
+
+            <!-- Columna 3: Enlaces -->
+            <div class="footer-section">
+                <h4 class="footer-title">Enlaces</h4>
+                <p class="footer-text small">
+                    <a [href]="github" target="_blank" class="footer-link">
+                        GitHub <span class="external-link">↗</span>
+                    </a>
+                </p>
+                <p class="footer-text small">
+                    <a href="https://rickandmortyapi.com/" target="_blank" class="footer-link">
+                        API Rick and Morty <span class="external-link">↗</span>
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</footer>

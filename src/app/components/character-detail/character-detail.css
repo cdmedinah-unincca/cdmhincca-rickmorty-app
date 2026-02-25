@@ -1,0 +1,53 @@
+/* Imagen grande en detalle */
+.character-detail-image {
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    border-radius: 0.5rem 0 0 0.5rem !important;
+}
+
+/* Badge de estado más grande */
+.badge-status-detail {
+    padding: 0.5em 1em;
+    border-radius: 0.5rem;
+    font-size: 1em;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-alive {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-dead {
+    background-color: #ef4444;
+    color: white;
+}
+
+.status-unknown {
+    background-color: #6b7280;
+    color: white;
+}
+
+/* Cajas de información */
+.info-box {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(30, 64, 175, 0.1);
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .character-detail-image {
+        min-height: 250px;
+        border-radius: 0.5rem 0.5rem 0 0 !important;
+    }
+
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}

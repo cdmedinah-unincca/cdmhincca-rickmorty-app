@@ -1,0 +1,142 @@
+<div class="container py-4">
+
+    <!-- Barra de búsqueda y filtros -->
+    <div class="card shadow-sm mb-4 border-blue-200">
+        <div class="card-body bg-blue-50">
+            <div class="row g-3">
+
+                <!-- Buscador por nombre -->
+                <div class="col-md-5">
+                    <label class="form-label text-blue-700"><i class="fa fa-pen-to-square"></i> Buscar por
+                        nombre</label>
+                    <input type="text" class="form-control border-blue-300" placeholder="Ej: Rick, Morty..."
+                        [(ngModel)]="searchName" (keyup.enter)="applyFilters()" [disabled]="loading">
+                </div>
+
+                <!-- Filtro por estado -->
+                <div class="col-md-4">
+                    <label class="form-label text-blue-700"><i class="fa fa-filter"></i> Estado</label>
+                    <select class="form-select border-blue-300" [(ngModel)]="filterStatus" (change)="applyFilters()"
+                        [disabled]="loading">
+                        <option value="">Todos</option>
+                        <option value="Alive">🫀 Vivo</option>
+                        <option value="Dead">☠️ Muerto</option>
+                        <option value="unknown">❓ Desconocido</option>
+                    </select>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="col-md-3 d-flex align-items-end gap-2">
+                    <button class="btn btn-primary w-100" (click)="applyFilters()"
+                        [disabled]="loading || (!searchName && !filterStatus)">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                        {{ loading ? 'Buscando...' : 'Filtrar' }}
+                    </button>
+
+                    <button class="btn btn-outline-secondary" (click)="clearFilters()" [disabled]="loading"
+                        title="Limpiar filtros">
+                        <i class="fa fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensaje de carga -->
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 text-blue-600 fw-semibold">Cargando personajes del multiverso...</p>
+    </div>
+
+    <!-- Mensaje de ERROR real (conexión/API caída) -->
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+    </div>
+
+    <!-- Mensaje de SIN RESULTADOS (búsqueda no coincide) -->
+    <div *ngIf="noResultsMessage && !loading" class="alert alert-info text-center" role="alert">
+        <p class="mb-0 fs-5">{{ noResultsMessage }}</p>
+        <small class="text-muted">Prueba con otro nombre o quita los filtros</small>
+    </div>
+
+    <!-- Información de paginación (solo si hay resultados) -->
+    <div *ngIf="!loading && characters.length > 0" class="d-flex justify-content-between align-items-center mb-3">
+        <p class="text-blue-700 mb-0">
+            <strong><i class="fa fa-chart-simple"></i> Total:</strong> {{ totalCharacters }} personajes encontrados
+        </p>
+        <p class="text-blue-700 mb-0">
+            <strong><i class="fa fa-file"></i> Página:</strong> {{ currentPage }} de {{ totalPages }}
+        </p>
+    </div>
+
+    <!-- Grid de tarjetas (SOLO si hay personajes) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" *ngIf="!loading && characters.length > 0">
+
+        <!-- Agregar (click) y clase cursor-pointer en la card -->
+        <div class="col" *ngFor="let character of characters">
+            <div class="card h-100 shadow-sm border-blue-200 hover-blue cursor-pointer"
+                (click)="viewCharacterDetail(character.id)">
+
+                <img [src]="character.image" [alt]="character.name" class="card-img-top character-image" loading="lazy">
+
+                <div class="card-body">
+                    <h5 class="card-title text-blue-900">{{ character.name }}</h5>
+
+                    <p class="card-text">
+                        <strong>Estado:</strong>
+                        <span [class]="getStatusClass(character.status)" class="badge-status">
+                            {{ character.status }}
+                        </span>
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Especie:</strong> {{ character.species }}
+                    </p>
+
+                    <p class="card-text text-muted small">
+                        <strong>Género:</strong> {{ character.gender }}
+                    </p>
+                </div>
+
+                <div class="card-footer bg-blue-50 border-blue-200">
+                    <small class="text-blue-600">ID: #{{ character.id }}</small>
+                    <small class="text-blue-400 float-end">👉 Click para ver más</small>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Paginación (SOLO si hay resultados) -->
+    <div *ngIf="!loading && characters.length > 0" class="d-flex justify-content-center align-items-center mt-4 gap-2">
+
+        <button class="btn btn-outline-primary btn-sm" (click)="goToFirstPage()"
+            [disabled]="currentPage === 1 || loading" title="Primera página">
+            <i class="fa fa-backward-fast"></i>
+        </button>
+
+        <button class="btn btn-outline-primary" (click)="goToPreviousPage()" [disabled]="currentPage === 1 || loading">
+            <i class="fa fa-backward"></i>
+        </button>
+
+        <span class="btn btn-light disabled fw-semibold text-blue-700">
+            <i class="fa fa-file"></i> {{ currentPage }} / {{ totalPages }}
+        </span>
+
+        <button class="btn btn-outline-primary" (click)="goToNextPage()"
+            [disabled]="currentPage >= totalPages || loading">
+            <i class="fa fa-forward"></i>
+        </button>
+
+        <button class="btn btn-outline-primary btn-sm" (click)="goToLastPage()"
+            [disabled]="currentPage >= totalPages || loading" title="Última página">
+            <i class="fa fa-forward-fast"></i>
+        </button>
+
+    </div>
+
+</div>

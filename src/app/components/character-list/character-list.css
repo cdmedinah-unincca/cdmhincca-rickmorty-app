@@ -1,0 +1,67 @@
+/* Efecto hover en tarjetas */
+.hover-blue:hover {
+    transform: translateY(-3px);
+    transition: all 0.2s ease;
+    box-shadow: 0 0.5rem 1rem rgba(30, 64, 175, 0.15) !important;
+    border-color: #3b82f6 !important;
+}
+
+/* Imagen uniforme */
+.character-image {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 3px solid #93c5fd;
+}
+
+/* Badges de estado */
+.badge-status {
+    padding: 0.35em 0.65em;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.status-alive {
+    background-color: #10b981;
+    color: white;
+}
+
+.status-dead {
+    background-color: #ef4444;
+    color: white;
+}
+
+.status-unknown {
+    background-color: #6b7280;
+    color: white;
+}
+
+/* Botones deshabilitados */
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Spinner personalizado */
+.spinner-border {
+    border-width: 0.25em;
+}
+
+/* Alerta informativa personalizada (paleta azul) */
+.alert-info {
+    background-color: #dbeafe;
+    /* blue-100 */
+    border-color: #93c5fd;
+    /* blue-300 */
+    color: #1e40af;
+    /* blue-800 */
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.cursor-pointer:hover {
+    box-shadow: 0 0.5rem 1rem rgba(30, 64, 175, 0.2) !important;
+}

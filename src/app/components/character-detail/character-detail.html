@@ -1,0 +1,107 @@
+<div class="container py-4">
+
+    <!-- Botón Volver -->
+    <div class="mb-4">
+        <button class="btn btn-outline-primary" (click)="goBack()" [disabled]="loading">
+            ← Volver a la lista
+        </button>
+    </div>
+
+    <!-- Mensaje de carga -->
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2 text-blue-600 fw-semibold">Cargando información del personaje...</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+    </div>
+
+    <!-- Detalle del personaje (solo si existe) -->
+    <div *ngIf="!loading && character" class="character-detail-card">
+
+        <div class="card shadow-lg border-blue-300">
+            <div class="row g-0">
+
+                <!-- Columna Izquierda: Imagen -->
+                <div class="col-md-4">
+                    <img [src]="character.image" [alt]="character.name"
+                        class="img-fluid rounded-start character-detail-image">
+                </div>
+
+                <!-- Columna Derecha: Información -->
+                <div class="col-md-8">
+                    <div class="card-body p-4">
+
+                        <!-- Nombre y Estado -->
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h2 class="card-title text-blue-900 mb-0">{{ character.name }}</h2>
+                            <span [class]="getStatusClass(character.status)" class="badge-status-detail">
+                                {{ character.status }}
+                            </span>
+                        </div>
+
+                        <!-- ID del personaje -->
+                        <p class="text-blue-500 small mb-3">
+                            <strong>ID:</strong> #{{ character.id }}
+                        </p>
+
+                        <!-- Información en grid -->
+                        <div class="row g-3">
+
+                            <div class="col-sm-6">
+                                <div class="info-box bg-blue-50 p-3 rounded border-blue-200">
+                                    <p class="text-blue-600 small mb-1"><strong>🧬 Especie</strong></p>
+                                    <p class="text-blue-900 mb-0">{{ character.species }}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="info-box bg-blue-50 p-3 rounded border-blue-200">
+                                    <p class="text-blue-600 small mb-1"><strong>⚤ Género</strong></p>
+                                    <p class="text-blue-900 mb-0">{{ character.gender }}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="info-box bg-blue-50 p-3 rounded border-blue-200">
+                                    <p class="text-blue-600 small mb-1"><strong>🌍 Origen</strong></p>
+                                    <p class="text-blue-900 mb-0">{{ character.origin.name }}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="info-box bg-blue-50 p-3 rounded border-blue-200">
+                                    <p class="text-blue-600 small mb-1"><strong>📍 Última ubicación</strong></p>
+                                    <p class="text-blue-900 mb-0">{{ character.location.name }}</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Episodios (información extra) -->
+                        <div class="mt-4">
+                            <h5 class="text-blue-800 mb-2">📺 Episodios</h5>
+                            <div class="episode-count bg-blue-100 p-3 rounded border-blue-200">
+                                <p class="mb-0 text-blue-700">
+                                    <strong>{{ character.episode.length }}</strong> episodios donde aparece
+                                </p>
+                                <small class="text-blue-500">
+                                    💡 Para ver la lista completa, visita la API oficial
+                                </small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
